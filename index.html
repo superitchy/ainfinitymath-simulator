@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <title>極限シミュレーター</title>
+  <style>
+    body { font-family: sans-serif; padding: 20px; }
+    .container { border: 1px solid #ccc; padding: 15px; border-radius: 8px; max-width: 400px; }
+    input[type=range] { width: 100%; }
+    .result { font-size: 1.2em; color: #d9534f; }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h3>y = a^x の極限シミュレーター</h3>
+    <label>底 a = <span id="baseValue">2.0</span></label><br>
+    <input type="range" id="baseSlider" min="-2" max="3" step="0.1" value="2"><br>
+    <p>判定: <span id="resultText" class="result">極限は ∞ (無限大)</span></p>
+  </div>
+
+  <script>
+    const slider = document.getElementById('baseSlider');
+    const baseValue = document.getElementById('baseValue');
+    const resultText = document.getElementById('resultText');
+
+    slider.addEventListener('input', function() {
+      const a = parseFloat(this.value);
+      baseValue.textContent = a.toFixed(1);
+
+      if (a > 1) {
+        resultText.textContent = "極限は ∞ (無限大)";
+      } else if (a > -1 && a < 1) {
+        resultText.textContent = "極限は 0";
+      } else if (a === 1) {
+        resultText.textContent = "極限は 1";
+      } else if (a === -1) {
+        resultText.textContent = "極限なし (振動)";
+      } else {
+        resultText.textContent = "極限なし (発散/振動)";
+      }
+    });
+  </script>
+</body>
+</html>
